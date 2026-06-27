@@ -25,6 +25,7 @@
 <a id="x-28-22mgl-gpr-22-20ASDF-2FSYSTEM-3ASYSTEM-29"></a>
 
 - [system] **"mgl-gpr"**
+
     - _Version:_ 0.0.1
     - _Description:_ `MGL-GPR` is a library of evolutionary algorithms such
         as Genetic Programming (evolving typed expressions from a set of
@@ -32,19 +33,18 @@
     - _Licence:_ MIT, see COPYING.
     - _Author:_ Gábor Melis <mega@retes.hu>
     - _Mailto:_ [mega@retes.hu](mailto:mega@retes.hu)
-    - _Homepage:_ [http://melisgl.github.io/mgl-gpr](http://melisgl.github.io/mgl-gpr)
-    - _Bug tracker:_ [https://github.com/melisgl/mgl-gpr/issues](https://github.com/melisgl/mgl-gpr/issues)
+    - _Homepage:_ <http://melisgl.github.io/mgl-gpr>
+    - _Bug tracker:_ <https://github.com/melisgl/mgl-gpr/issues>
     - _Source control:_ [GIT](https://github.com/melisgl/mgl-gpr.git)
-    - *Depends on:* mgl-pax
+    - *Depends on:* alexandria, mgl-pax
 
 <a id="x-28MGL-GPR-3A-40GPR-GP-LINKS-20MGL-PAX-3ASECTION-29"></a>
 
 ## 1 Links
 
-Here is the [official
-repository](https://github.com/melisgl/mgl-gpr) and the [HTML
-documentation](http://melisgl.github.io/mgl-gpr/gpr-manual.html)
-for the latest version.
+The official repository is <https://github.com/melisgl/mgl-gpr>, and
+this document in available in various formats on
+<https://fixnum.com> for the latest version.
 
 <a id="x-28MGL-GPR-3A-40GPR-BACKGROUND-20MGL-PAX-3ASECTION-29"></a>
 
@@ -384,7 +384,7 @@ literal lists.
     Defines how the symbol [`NAME`][12f5] in the function
     position of a list can be combined arguments: how many and of what
     types. The following defines `+` as an operator that
-    adds two `FLOAT`([`0`][99b6] [`1`][ba39])s:
+    adds two [`FLOAT`][eee2]s:
     
         (make-instance 'operator 
                        :name '+
@@ -752,7 +752,6 @@ Neighborhood Search][1].
   [92ab]: http://www.lispworks.com/documentation/HyperSpec/Body/f_mk_ar.htm "MAKE-ARRAY (MGL-PAX:CLHS FUNCTION)"
   [95f7]: #x-28MGL-GPR-3AEXPRESSION-CLASS-20CLASS-29 "MGL-GPR:EXPRESSION-CLASS CLASS"
   [9631]: #x-28MGL-GPR-3AFITTEST-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29 "MGL-GPR:FITTEST (MGL-PAX:READER MGL-GPR:EVOLUTIONARY-ALGORITHM)"
-  [99b6]: http://www.lispworks.com/documentation/HyperSpec/Body/t_float.htm "FLOAT (MGL-PAX:CLHS CLASS)"
   [9a7e]: #x-28MGL-GPR-3AEVALUATOR-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29 "MGL-GPR:EVALUATOR (MGL-PAX:READER MGL-GPR:EVOLUTIONARY-ALGORITHM)"
   [9cba]: #x-28MGL-GPR-3A-40GPR-EA-POPULATION-20MGL-PAX-3ASECTION-29 "Populations"
   [a4e6]: #x-28MGL-GPR-3ADIFFERENTIAL-EVOLUTION-20CLASS-29 "MGL-GPR:DIFFERENTIAL-EVOLUTION CLASS"
@@ -760,7 +759,6 @@ Neighborhood Search][1].
   [a92c]: #x-28MGL-GPR-3AARGUMENT-TYPES-20-28MGL-PAX-3AREADER-20MGL-GPR-3AOPERATOR-29-29 "MGL-GPR:ARGUMENT-TYPES (MGL-PAX:READER MGL-GPR:OPERATOR)"
   [b60a]: #x-28MGL-GPR-3A-40GPR-EA-EVALUATION-20MGL-PAX-3ASECTION-29 "Evaluation"
   [b75b]: #x-28MGL-GPR-3AOPERATOR-20CLASS-29 "MGL-GPR:OPERATOR CLASS"
-  [ba39]: http://www.lispworks.com/documentation/HyperSpec/Body/f_float.htm "FLOAT (MGL-PAX:CLHS FUNCTION)"
   [bc41]: http://www.lispworks.com/documentation/HyperSpec/Body/f_cmp.htm "COMPILE (MGL-PAX:CLHS FUNCTION)"
   [be13]: #x-28MGL-GPR-3AADVANCE-20GENERIC-FUNCTION-29 "MGL-GPR:ADVANCE GENERIC-FUNCTION"
   [be2e]: #x-28MGL-GPR-3AWEIGHT-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEXPRESSION-CLASS-29-29 "MGL-GPR:WEIGHT (MGL-PAX:READER MGL-GPR:EXPRESSION-CLASS)"
@@ -773,6 +771,7 @@ Neighborhood Search][1].
   [e084]: #x-28MGL-GPR-3A-40GPR-GP-BASICS-20MGL-PAX-3ASECTION-29 "Basics"
   [e67a]: #x-28MGL-GPR-3ACROSSOVER-2FBINARY-20FUNCTION-29 "MGL-GPR:CROSSOVER/BINARY FUNCTION"
   [e87f]: #x-28MGL-GPR-3A-40GPR-EA-TRAINING-20MGL-PAX-3ASECTION-29 "Training"
+  [eee2]: http://www.lispworks.com/documentation/HyperSpec/Body/a_float.htm "FLOAT (MGL-PAX:CLHS NIL)"
   [ef7a]: #x-28MGL-GPR-3AMASS-EVALUATOR-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29 "MGL-GPR:MASS-EVALUATOR (MGL-PAX:READER MGL-GPR:EVOLUTIONARY-ALGORITHM)"
   [f19b]: #x-28MGL-GPR-3AMUTATE-2FCURRENT-TO-BEST-2F2-20FUNCTION-29 "MGL-GPR:MUTATE/CURRENT-TO-BEST/2 FUNCTION"
   [f5ee]: #x-28MGL-GPR-3AEVOLUTIONARY-ALGORITHM-20CLASS-29 "MGL-GPR:EVOLUTIONARY-ALGORITHM CLASS"
