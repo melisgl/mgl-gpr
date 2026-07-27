@@ -5,37 +5,61 @@
 ## Table of Contents
 
 - [1 Links][6e4d]
+
 - [2 Background][2e8a]
+
 - [3 Evolutionary Algorithms][057a]
+
     - [3.1 Populations][9cba]
+
     - [3.2 Evaluation][b60a]
+
     - [3.3 Training][e87f]
+
 - [4 Genetic Programming][0d2f]
+
     - [4.1 Background][c392]
+
     - [4.2 Tutorial][075b]
+
     - [4.3 Expressions][f9a4]
+
     - [4.4 Basics][e084]
+
     - [4.5 Search Space][9085]
+
     - [4.6 Reproduction][5d57]
+
     - [4.7 Environment][084d]
+
 - [5 Differential Evolution][db20]
+
     - [5.1 SANSDE][40a0]
 
 ###### \[in package MGL-GPR\]
+
 <a id="x-28-22mgl-gpr-22-20ASDF-2FSYSTEM-3ASYSTEM-29"></a>
 
-- [system] **"mgl-gpr"**
+- \[system\] **"mgl-gpr"**
 
-    - _Version:_ 0.0.1
-    - _Description:_ `MGL-GPR` is a library of evolutionary algorithms such
-        as Genetic Programming (evolving typed expressions from a set of
-        operators and constants) and Differential Evolution.
-    - _Licence:_ MIT, see COPYING.
-    - _Author:_ Gábor Melis <mega@retes.hu>
-    - _Mailto:_ [mega@retes.hu](mailto:mega@retes.hu)
-    - _Homepage:_ <http://melisgl.github.io/mgl-gpr>
-    - _Bug tracker:_ <https://github.com/melisgl/mgl-gpr/issues>
-    - _Source control:_ [GIT](https://github.com/melisgl/mgl-gpr.git)
+    - *Version:* 0.0.1
+
+    - *Description:* `MGL-GPR` is a library of evolutionary algorithms such
+    as Genetic Programming (evolving typed expressions from a set of
+    operators and constants) and Differential Evolution.
+
+    - *Licence:* MIT, see COPYING.
+
+    - *Author:* Gábor Melis <mega@retes.hu>
+
+    - *Mailto:* [mega@retes.hu](mailto:mega@retes.hu)
+
+    - *Homepage:* <http://melisgl.github.io/mgl-gpr>
+
+    - *Bug tracker:* <https://github.com/melisgl/mgl-gpr/issues>
+
+    - *Source control:* [GIT](https://github.com/melisgl/mgl-gpr.git)
+
     - *Depends on:* alexandria, mgl-pax
 
 <a id="x-28MGL-GPR-3A-40GPR-GP-LINKS-20MGL-PAX-3ASECTION-29"></a>
@@ -43,7 +67,7 @@
 ## 1 Links
 
 The official repository is <https://github.com/melisgl/mgl-gpr>, and
-this document in available in various formats on
+this document is available in various formats on
 <https://fixnum.com> for the latest version.
 
 <a id="x-28MGL-GPR-3A-40GPR-BACKGROUND-20MGL-PAX-3ASECTION-29"></a>
@@ -82,7 +106,7 @@ first discuss the concepts common to conrete evolutionary algorithms
 
 <a id="x-28MGL-GPR-3AEVOLUTIONARY-ALGORITHM-20CLASS-29"></a>
 
-- [class] **EVOLUTIONARY-ALGORITHM**
+- \[class\] **EVOLUTIONARY-ALGORITHM**
 
     The `EVOLUTIONARY-ALGORITHM` is an abstract base
     class for generational, population based optimization algorithms.
@@ -98,7 +122,7 @@ individuals.
 
 <a id="x-28MGL-GPR-3APOPULATION-SIZE-20-28MGL-PAX-3AACCESSOR-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29"></a>
 
-- [accessor] **POPULATION-SIZE** *[EVOLUTIONARY-ALGORITHM][f5ee] (:POPULATION-SIZE)*
+- \[accessor\] **POPULATION-SIZE** *[EVOLUTIONARY-ALGORITHM][f5ee] (:POPULATION-SIZE)*
 
     The number of individuals in a generation. This is
     a very important parameter. Too low and there won't be enough
@@ -107,14 +131,14 @@ individuals.
 
 <a id="x-28MGL-GPR-3APOPULATION-20-28MGL-PAX-3AACCESSOR-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29"></a>
 
-- [accessor] **POPULATION** *[EVOLUTIONARY-ALGORITHM][f5ee] (= (MAKE-ARRAY 0 :ADJUSTABLE 0 :FILL-POINTER T))*
+- \[accessor\] **POPULATION** *[EVOLUTIONARY-ALGORITHM][f5ee] (= (MAKE-ARRAY 0 :ADJUSTABLE 0 :FILL-POINTER T))*
 
     An adjustable array with a fill-pointer that holds
     the individuals that make up the population.
 
 <a id="x-28MGL-GPR-3AGENERATION-COUNTER-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29"></a>
 
-- [reader] **GENERATION-COUNTER** *[EVOLUTIONARY-ALGORITHM][f5ee] (= 0)*
+- \[reader\] **GENERATION-COUNTER** *[EVOLUTIONARY-ALGORITHM][f5ee] (= 0)*
 
     A counter that starts from 0 and is incremented by
     [`ADVANCE`][be13]. All accessors of [`EVOLUTIONARY-ALGORITHM`][f5ee] are allowed to be
@@ -123,7 +147,7 @@ individuals.
 
 <a id="x-28MGL-GPR-3AADD-INDIVIDUAL-20FUNCTION-29"></a>
 
-- [function] **ADD-INDIVIDUAL** *EA INDIVIDUAL*
+- \[function\] **ADD-INDIVIDUAL** *EA INDIVIDUAL*
 
     Adds `INDIVIDUAL` to [`POPULATION`][1602] of `EA`. Usually called when
     initializing the `EA`.
@@ -134,7 +158,7 @@ individuals.
 
 <a id="x-28MGL-GPR-3AEVALUATOR-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29"></a>
 
-- [reader] **EVALUATOR** *[EVOLUTIONARY-ALGORITHM][f5ee] (:EVALUATOR)*
+- \[reader\] **EVALUATOR** *[EVOLUTIONARY-ALGORITHM][f5ee] (:EVALUATOR)*
 
     A function of two arguments: the
     [`EVOLUTIONARY-ALGORITHM`][f5ee] object and an individual. It must return
@@ -145,12 +169,12 @@ individuals.
     cost (see [`COUNT-NODES`][d237]). For [Differential Evolution][db20], individuals are
     conceptually (and often implemented as) vectors of numbers so the
     fitness function may include an L1 or L2 penalty term.
-    
+
     Alternatively, one can specify [`MASS-EVALUATOR`][ef7a] instead.
 
 <a id="x-28MGL-GPR-3AMASS-EVALUATOR-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29"></a>
 
-- [reader] **MASS-EVALUATOR** *[EVOLUTIONARY-ALGORITHM][f5ee] (:MASS-EVALUATOR = NIL)*
+- \[reader\] **MASS-EVALUATOR** *[EVOLUTIONARY-ALGORITHM][f5ee] (:MASS-EVALUATOR = NIL)*
 
     `NIL` or a function of three arguments: the
     [`EVOLUTIONARY-ALGORITHM`][f5ee] object, the population vector and the
@@ -162,7 +186,7 @@ individuals.
 
 <a id="x-28MGL-GPR-3AFITNESS-KEY-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29"></a>
 
-- [reader] **FITNESS-KEY** *[EVOLUTIONARY-ALGORITHM][f5ee] (:FITNESS-KEY = #'IDENTITY)*
+- \[reader\] **FITNESS-KEY** *[EVOLUTIONARY-ALGORITHM][f5ee] (:FITNESS-KEY = #'IDENTITY)*
 
     A function that returns a real number for an
     object returned by [`EVALUATOR`][9a7e]. It is called when two fitness are to
@@ -185,21 +209,21 @@ generations or until the [`FITTEST`][9631] individual is good enough.
 
 <a id="x-28MGL-GPR-3AADVANCE-20GENERIC-FUNCTION-29"></a>
 
-- [generic-function] **ADVANCE** *EA*
+- \[generic-function\] **ADVANCE** *EA*
 
     Create the next generation and place it in
     [`POPULATION`][1602] of `EA`.
 
 <a id="x-28MGL-GPR-3AFITTEST-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29"></a>
 
-- [reader] **FITTEST** *[EVOLUTIONARY-ALGORITHM][f5ee] (= NIL)*
+- \[reader\] **FITTEST** *[EVOLUTIONARY-ALGORITHM][f5ee] (= NIL)*
 
     The fittest individual ever to be seen and its
     fittness as a cons cell.
 
 <a id="x-28MGL-GPR-3AFITTEST-CHANGED-FN-20-28MGL-PAX-3AACCESSOR-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29"></a>
 
-- [accessor] **FITTEST-CHANGED-FN** *[EVOLUTIONARY-ALGORITHM][f5ee] (:FITTEST-CHANGED-FN = NIL)*
+- \[accessor\] **FITTEST-CHANGED-FN** *[EVOLUTIONARY-ALGORITHM][f5ee] (:FITTEST-CHANGED-FN = NIL)*
 
     If non-`NIL`, a function that's called when [`FITTEST`][9631]
     is updated with three arguments: the [`EVOLUTIONARY-ALGORITHM`][f5ee]
@@ -356,7 +380,7 @@ literal lists.
 
 <a id="x-28MGL-GPR-3AEXPRESSION-CLASS-20CLASS-29"></a>
 
-- [class] **EXPRESSION-CLASS**
+- \[class\] **EXPRESSION-CLASS**
 
     An object of `EXPRESSION-CLASS` defines two things:
     how to build a random expression that belongs to that expression
@@ -364,14 +388,14 @@ literal lists.
 
 <a id="x-28MGL-GPR-3ARESULT-TYPE-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEXPRESSION-CLASS-29-29"></a>
 
-- [reader] **RESULT-TYPE** *[EXPRESSION-CLASS][95f7] (:RESULT-TYPE)*
+- \[reader\] **RESULT-TYPE** *[EXPRESSION-CLASS][95f7] (:RESULT-TYPE)*
 
     Expressions belonging to this expression class
     must evaluate to a value of this lisp type.
 
 <a id="x-28MGL-GPR-3AWEIGHT-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEXPRESSION-CLASS-29-29"></a>
 
-- [reader] **WEIGHT** *[EXPRESSION-CLASS][95f7] (:WEIGHT = 1)*
+- \[reader\] **WEIGHT** *[EXPRESSION-CLASS][95f7] (:WEIGHT = 1)*
 
     The probability of an expression class to be
     selected from a set of candidates is proportional to its
@@ -379,86 +403,86 @@ literal lists.
 
 <a id="x-28MGL-GPR-3AOPERATOR-20CLASS-29"></a>
 
-- [class] **OPERATOR** *[EXPRESSION-CLASS][95f7]*
+- \[class\] **OPERATOR** *[EXPRESSION-CLASS][95f7]*
 
     Defines how the symbol [`NAME`][12f5] in the function
     position of a list can be combined arguments: how many and of what
     types. The following defines `+` as an operator that
     adds two [`FLOAT`][eee2]s:
-    
+
         (make-instance 'operator 
                        :name '+
                        :result-type float
                        :argument-types '(float float))
-    
+
     See the macro [`OPERATOR`][5b15] for a shorthand for the above.
-    
+
     Currently no lambda list keywords are supported and there is no way
     to define how an expression with a particular operator is to be
     built. See [`RANDOM-EXPRESSION`][7df2].
 
 <a id="x-28MGL-GPR-3ANAME-20-28MGL-PAX-3AREADER-20MGL-GPR-3AOPERATOR-29-29"></a>
 
-- [reader] **NAME** *[OPERATOR][b75b] (:NAME)*
+- \[reader\] **NAME** *[OPERATOR][b75b] (:NAME)*
 
     A symbol that's the name of the operator.
 
 <a id="x-28MGL-GPR-3AARGUMENT-TYPES-20-28MGL-PAX-3AREADER-20MGL-GPR-3AOPERATOR-29-29"></a>
 
-- [reader] **ARGUMENT-TYPES** *[OPERATOR][b75b] (:ARGUMENT-TYPES)*
+- \[reader\] **ARGUMENT-TYPES** *[OPERATOR][b75b] (:ARGUMENT-TYPES)*
 
     A list of lisp types. One for each argument of
     this operator.
 
 <a id="x-28MGL-GPR-3AOPERATOR-20MGL-PAX-3AMACRO-29"></a>
 
-- [macro] **OPERATOR** *(NAME &REST ARG-TYPES) RESULT-TYPE &KEY (WEIGHT 1)*
+- \[macro\] **OPERATOR** *(NAME \&REST ARG-TYPES) RESULT-TYPE \&KEY (WEIGHT 1)*
 
     Syntactic sugar for instantiating operators. The example given for
     [`OPERATOR`][b75b] could be written as:
-    
+
         (operator (+ float float) float)
-    
+
     See [`WEIGHT`][be2e] for what `WEIGHT` means.
 
 <a id="x-28MGL-GPR-3ALITERAL-20CLASS-29"></a>
 
-- [class] **LITERAL** *[EXPRESSION-CLASS][95f7]*
+- \[class\] **LITERAL** *[EXPRESSION-CLASS][95f7]*
 
     This is slightly misnamed. An object belonging to
     the [`LITERAL`][32b7] class is not a literal itself, it's a factory for
     literals via its [`BUILDER`][0cb2] function. For example, the following
     literal builds bytes:
-    
+
         (make-instance 'literal
                        :result-type '(unsigned-byte 8)
                        :builder (lambda () (random 256)))
-    
+
     In practice, one rarely writes it out like that, because the [`LITERAL`][8a46]
     macro provides a more convenient shorthand.
 
 <a id="x-28MGL-GPR-3ABUILDER-20-28MGL-PAX-3AREADER-20MGL-GPR-3ALITERAL-29-29"></a>
 
-- [reader] **BUILDER** *[LITERAL][32b7] (:BUILDER)*
+- \[reader\] **BUILDER** *[LITERAL][32b7] (:BUILDER)*
 
     A function of no arguments that returns a random
     literal that belongs to its literal class.
 
 <a id="x-28MGL-GPR-3ALITERAL-20MGL-PAX-3AMACRO-29"></a>
 
-- [macro] **LITERAL** *(RESULT-TYPE &KEY (WEIGHT 1)) &BODY BODY*
+- \[macro\] **LITERAL** *(RESULT-TYPE \&KEY (WEIGHT 1)) \&BODY BODY*
 
     Syntactic sugar for defining literal classes. The example given for
     [`LITERAL`][32b7] could be written as:
-    
+
         (literal ((unsigned-byte 8))
           (random 256))
-    
+
     See [`WEIGHT`][be2e] for what `WEIGHT` means.
 
 <a id="x-28MGL-GPR-3ARANDOM-EXPRESSION-20FUNCTION-29"></a>
 
-- [function] **RANDOM-EXPRESSION** *OPERATORS LITERALS TYPE TERMINATE-FN*
+- \[function\] **RANDOM-EXPRESSION** *OPERATORS LITERALS TYPE TERMINATE-FN*
 
     Return an expression built from `OPERATORS` and `LITERALS` that
     evaluates to values of `TYPE`. `TERMINATE-FN` is a function of one
@@ -466,7 +490,7 @@ literal lists.
     in the context of the entire expression. If it returns `T` then a
     [`LITERAL`][32b7] will be inserted (by calling its `BUILDER` function),
     else an [`OPERATOR`][b75b] with all its necessary arguments.
-    
+
     The algorithm recursively generates the expression starting from
     level 0 where only operators and literals with a [`RESULT-TYPE`][4e03] that's
     a subtype of `TYPE` are considered and one is selected with the
@@ -474,7 +498,7 @@ literal lists.
     [`ARGUMENT-TYPES`][a92c] specification of operators is similarly satisfied and
     the resulting expression should evaluate without without a type
     error.
-    
+
     The building of expressions cannot backtrack. If it finds itself in
     a situation where no literals or operators of the right type are
     available then it will fail with an error.
@@ -490,7 +514,7 @@ next generation.
 
 <a id="x-28MGL-GPR-3AGENETIC-PROGRAMMING-20CLASS-29"></a>
 
-- [class] **GENETIC-PROGRAMMING** *[EVOLUTIONARY-ALGORITHM][f5ee]*
+- \[class\] **GENETIC-PROGRAMMING** *[EVOLUTIONARY-ALGORITHM][f5ee]*
 
     The [`GENETIC-PROGRAMMING`][4643] class defines the search
     space, how mutation and recombination occur, and hold various
@@ -499,7 +523,7 @@ next generation.
 
 <a id="x-28MGL-GPR-3ARANDOM-GP-EXPRESSION-20FUNCTION-29"></a>
 
-- [function] **RANDOM-GP-EXPRESSION** *GP TERMINATE-FN &KEY (TYPE (TOPLEVEL-TYPE GP))*
+- \[function\] **RANDOM-GP-EXPRESSION** *GP TERMINATE-FN \&KEY (TYPE (TOPLEVEL-TYPE GP))*
 
     Creating the initial population by hand is tedious. This
     convenience function calls [`RANDOM-EXPRESSION`][7df2] to create a random
@@ -517,21 +541,21 @@ function acts as the guiding light.
 
 <a id="x-28MGL-GPR-3AOPERATORS-20-28MGL-PAX-3AREADER-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29"></a>
 
-- [reader] **OPERATORS** *[GENETIC-PROGRAMMING][4643] (:OPERATORS)*
+- \[reader\] **OPERATORS** *[GENETIC-PROGRAMMING][4643] (:OPERATORS)*
 
     The set of [`OPERATOR`][b75b]s from which (together
     with [`LITERAL`][32b7]s) individuals are built.
 
 <a id="x-28MGL-GPR-3ALITERALS-20-28MGL-PAX-3AREADER-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29"></a>
 
-- [reader] **LITERALS** *[GENETIC-PROGRAMMING][4643] (:LITERALS)*
+- \[reader\] **LITERALS** *[GENETIC-PROGRAMMING][4643] (:LITERALS)*
 
     The set of [`LITERAL`][32b7]s from which (together
     with [`OPERATOR`][b75b]s) individuals are built.
 
 <a id="x-28MGL-GPR-3ATOPLEVEL-TYPE-20-28MGL-PAX-3AREADER-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29"></a>
 
-- [reader] **TOPLEVEL-TYPE** *[GENETIC-PROGRAMMING][4643] (:TOPLEVEL-TYPE = T)*
+- \[reader\] **TOPLEVEL-TYPE** *[GENETIC-PROGRAMMING][4643] (:TOPLEVEL-TYPE = T)*
 
     The type of the results produced by individuals.
     If the problem is to find the minimum a 1d real function then this
@@ -541,7 +565,7 @@ function acts as the guiding light.
 
 <a id="x-28MGL-GPR-3ACOUNT-NODES-20FUNCTION-29"></a>
 
-- [function] **COUNT-NODES** *TREE &KEY INTERNAL*
+- \[function\] **COUNT-NODES** *TREE \&KEY INTERNAL*
 
     Count the nodes in the sexp `TREE`. If `INTERNAL` then don't count the
     leaves.
@@ -555,7 +579,7 @@ recombination occur.
 
 <a id="x-28MGL-GPR-3ARANDOMIZER-20-28MGL-PAX-3AREADER-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29"></a>
 
-- [reader] **RANDOMIZER** *[GENETIC-PROGRAMMING][4643] (:RANDOMIZER)*
+- \[reader\] **RANDOMIZER** *[GENETIC-PROGRAMMING][4643] (:RANDOMIZER)*
 
     Used for mutations, this is a function of three
     arguments: the GP object, the type the expression must produce and
@@ -564,7 +588,7 @@ recombination occur.
 
 <a id="x-28MGL-GPR-3ASELECTOR-20-28MGL-PAX-3AREADER-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29"></a>
 
-- [reader] **SELECTOR** *[GENETIC-PROGRAMMING][4643] (:SELECTOR)*
+- \[reader\] **SELECTOR** *[GENETIC-PROGRAMMING][4643] (:SELECTOR)*
 
     A function of two arguments: the GP object and a
     vector of fitnesses. It must return the and index into the fitness
@@ -574,7 +598,7 @@ recombination occur.
 
 <a id="x-28MGL-GPR-3AHOLD-TOURNAMENT-20FUNCTION-29"></a>
 
-- [function] **HOLD-TOURNAMENT** *FITNESSES &KEY SELECT-CONTESTANT-FN N-CONTESTANTS KEY*
+- \[function\] **HOLD-TOURNAMENT** *FITNESSES \&KEY SELECT-CONTESTANT-FN N-CONTESTANTS KEY*
 
     Select `N-CONTESTANTS` (all different) for the tournament randomly,
     represented by indices into `FITNESSES` and return the one with the
@@ -597,7 +621,7 @@ step, a reproduction operator is randomly chosen.
 
 <a id="x-28MGL-GPR-3ACOPY-CHANCE-20-28MGL-PAX-3AACCESSOR-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29"></a>
 
-- [accessor] **COPY-CHANCE** *[GENETIC-PROGRAMMING][4643] (:COPY-CHANCE = 0)*
+- \[accessor\] **COPY-CHANCE** *[GENETIC-PROGRAMMING][4643] (:COPY-CHANCE = 0)*
 
     The probability of the copying reproduction
     operator being chosen. Copying simply creates an exact copy of a
@@ -605,7 +629,7 @@ step, a reproduction operator is randomly chosen.
 
 <a id="x-28MGL-GPR-3AMUTATION-CHANCE-20-28MGL-PAX-3AACCESSOR-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29"></a>
 
-- [accessor] **MUTATION-CHANCE** *[GENETIC-PROGRAMMING][4643] (:MUTATION-CHANCE = 0)*
+- \[accessor\] **MUTATION-CHANCE** *[GENETIC-PROGRAMMING][4643] (:MUTATION-CHANCE = 0)*
 
     The probability of the mutation reproduction
     operator being chosen. Mutation creates a randomly altered copy of
@@ -616,7 +640,7 @@ take place.
 
 <a id="x-28MGL-GPR-3AKEEP-FITTEST-P-20-28MGL-PAX-3AACCESSOR-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29"></a>
 
-- [accessor] **KEEP-FITTEST-P** *[GENETIC-PROGRAMMING][4643] (:KEEP-FITTEST-P = T)*
+- \[accessor\] **KEEP-FITTEST-P** *[GENETIC-PROGRAMMING][4643] (:KEEP-FITTEST-P = T)*
 
     If true, then the fittest individual is always
     copied without mutation to the next generation. Of course, it may
@@ -631,10 +655,9 @@ Evolution: A Survey of the State-of-the-Art][1].
 
 [1]: http://107.167.189.191/~piak/teaching/ec/ec2012/das-de-sota-2011.pdf
 
-
 <a id="x-28MGL-GPR-3ADIFFERENTIAL-EVOLUTION-20CLASS-29"></a>
 
-- [class] **DIFFERENTIAL-EVOLUTION** *[EVOLUTIONARY-ALGORITHM][f5ee]*
+- \[class\] **DIFFERENTIAL-EVOLUTION** *[EVOLUTIONARY-ALGORITHM][f5ee]*
 
     Differential evolution (DE) is an evolutionary
     algorithm in which individuals are represented by vectors of
@@ -644,7 +667,7 @@ Evolution: A Survey of the State-of-the-Art][1].
 
 <a id="x-28MGL-GPR-3AMAP-WEIGHTS-INTO-FN-20-28MGL-PAX-3AREADER-20MGL-GPR-3ADIFFERENTIAL-EVOLUTION-29-29"></a>
 
-- [reader] **MAP-WEIGHTS-INTO-FN** *[DIFFERENTIAL-EVOLUTION][a4e6] (:MAP-WEIGHTS-INTO-FN = #'MAP-INTO)*
+- \[reader\] **MAP-WEIGHTS-INTO-FN** *[DIFFERENTIAL-EVOLUTION][a4e6] (:MAP-WEIGHTS-INTO-FN = #'MAP-INTO)*
 
     The vector of numbers (the 'weights') are most
     often stored in some kind of array. All individuals must have the
@@ -654,7 +677,7 @@ Evolution: A Survey of the State-of-the-Art][1].
 
 <a id="x-28MGL-GPR-3ACREATE-INDIVIDUAL-FN-20-28MGL-PAX-3AREADER-20MGL-GPR-3ADIFFERENTIAL-EVOLUTION-29-29"></a>
 
-- [reader] **CREATE-INDIVIDUAL-FN** *[DIFFERENTIAL-EVOLUTION][a4e6] (:CREATE-INDIVIDUAL-FN)*
+- \[reader\] **CREATE-INDIVIDUAL-FN** *[DIFFERENTIAL-EVOLUTION][a4e6] (:CREATE-INDIVIDUAL-FN)*
 
     Holds a function of one argument, the DE, that
     returns a new individual that needs not be initialized in any way.
@@ -662,14 +685,14 @@ Evolution: A Survey of the State-of-the-Art][1].
 
 <a id="x-28MGL-GPR-3AMUTATE-FN-20-28MGL-PAX-3AREADER-20MGL-GPR-3ADIFFERENTIAL-EVOLUTION-29-29"></a>
 
-- [reader] **MUTATE-FN** *[DIFFERENTIAL-EVOLUTION][a4e6] (:MUTATE-FN)*
+- \[reader\] **MUTATE-FN** *[DIFFERENTIAL-EVOLUTION][a4e6] (:MUTATE-FN)*
 
     One of the supplied mutation functions:
     [`MUTATE/RAND/1`][720f] [`MUTATE/BEST/1`][2fdd] [`MUTATE/CURRENT-TO-BEST/2`][f19b].
 
 <a id="x-28MGL-GPR-3ACROSSOVER-FN-20-28MGL-PAX-3AREADER-20MGL-GPR-3ADIFFERENTIAL-EVOLUTION-29-29"></a>
 
-- [reader] **CROSSOVER-FN** *[DIFFERENTIAL-EVOLUTION][a4e6] (:CROSSOVER-FN = #'CROSSOVER/BINARY)*
+- \[reader\] **CROSSOVER-FN** *[DIFFERENTIAL-EVOLUTION][a4e6] (:CROSSOVER-FN = #'CROSSOVER/BINARY)*
 
     A function of three arguments, the DE and two
     individuals, that destructively modifies the second individual by
@@ -678,19 +701,19 @@ Evolution: A Survey of the State-of-the-Art][1].
 
 <a id="x-28MGL-GPR-3AMUTATE-2FRAND-2F1-20FUNCTION-29"></a>
 
-- [function] **MUTATE/RAND/1** *DE CURRENT BEST POPULATION NURSERY &KEY (F 0.5)*
+- \[function\] **MUTATE/RAND/1** *DE CURRENT BEST POPULATION NURSERY \&KEY (F 0.5)*
 
 <a id="x-28MGL-GPR-3AMUTATE-2FBEST-2F1-20FUNCTION-29"></a>
 
-- [function] **MUTATE/BEST/1** *DE CURRENT BEST POPULATION NURSERY &KEY (F 0.5)*
+- \[function\] **MUTATE/BEST/1** *DE CURRENT BEST POPULATION NURSERY \&KEY (F 0.5)*
 
 <a id="x-28MGL-GPR-3AMUTATE-2FCURRENT-TO-BEST-2F2-20FUNCTION-29"></a>
 
-- [function] **MUTATE/CURRENT-TO-BEST/2** *DE CURRENT BEST POPULATION NURSERY &KEY (F 0.5)*
+- \[function\] **MUTATE/CURRENT-TO-BEST/2** *DE CURRENT BEST POPULATION NURSERY \&KEY (F 0.5)*
 
 <a id="x-28MGL-GPR-3ACROSSOVER-2FBINARY-20FUNCTION-29"></a>
 
-- [function] **CROSSOVER/BINARY** *DE INDIVIDUAL-1 INDIVIDUAL-2 &KEY (CROSSOVER-RATE 0.5)*
+- \[function\] **CROSSOVER/BINARY** *DE INDIVIDUAL-1 INDIVIDUAL-2 \&KEY (CROSSOVER-RATE 0.5)*
 
     Destructively modify `INDIVIDUAL-2` by replacement each element with
     a probability of 1 - `CROSSOVER-RATE` with the corresponding element
@@ -699,7 +722,7 @@ Evolution: A Survey of the State-of-the-Art][1].
 
 <a id="x-28MGL-GPR-3ASELECT-DISTINCT-RANDOM-NUMBERS-20FUNCTION-29"></a>
 
-- [function] **SELECT-DISTINCT-RANDOM-NUMBERS** *TABOOS N LIMIT*
+- \[function\] **SELECT-DISTINCT-RANDOM-NUMBERS** *TABOOS N LIMIT*
 
 <a id="x-28MGL-GPR-3A-40GPR-DE-SANSDE-20MGL-PAX-3ASECTION-29"></a>
 
@@ -710,72 +733,126 @@ Neighborhood Search][1].
 
 [1]: http://staff.ustc.edu.cn/~ketang/papers/YangTangYao_CEC08a.pdf
 
-
 <a id="x-28MGL-GPR-3ASANSDE-20CLASS-29"></a>
 
-- [class] **SANSDE** *[DIFFERENTIAL-EVOLUTION][a4e6]*
+- \[class\] **SANSDE** *[DIFFERENTIAL-EVOLUTION][a4e6]*
 
     SaNSDE is a special DE that dynamically adjust the
     crossover and mutation are performed. The only parameters are the
     generic EA ones: [`POPULATION-SIZE`][ce25], [`EVALUATOR`][9a7e], etc. One also has to
     specify [`MAP-WEIGHTS-INTO-FN`][7ca1] and [`CREATE-INDIVIDUAL-FN`][1c33].
 
-  [03c7]: http://www.lispworks.com/documentation/HyperSpec/Body/f_funcal.htm "FUNCALL (MGL-PAX:CLHS FUNCTION)"
-  [049c]: #x-28MGL-GPR-3ASELECTOR-20-28MGL-PAX-3AREADER-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29 "MGL-GPR:SELECTOR (MGL-PAX:READER MGL-GPR:GENETIC-PROGRAMMING)"
-  [057a]: #x-28MGL-GPR-3A-40GPR-EA-20MGL-PAX-3ASECTION-29 "Evolutionary Algorithms"
-  [075b]: #x-28MGL-GPR-3A-40GPR-GP-TUTORIAL-20MGL-PAX-3ASECTION-29 "Tutorial"
-  [084d]: #x-28MGL-GPR-3A-40GPR-GP-ENVIRONMENT-20MGL-PAX-3ASECTION-29 "Environment"
-  [0cb2]: #x-28MGL-GPR-3ABUILDER-20-28MGL-PAX-3AREADER-20MGL-GPR-3ALITERAL-29-29 "MGL-GPR:BUILDER (MGL-PAX:READER MGL-GPR:LITERAL)"
-  [0d2f]: #x-28MGL-GPR-3A-40GPR-GP-20MGL-PAX-3ASECTION-29 "Genetic Programming"
-  [0d6e]: http://www.lispworks.com/documentation/HyperSpec/Body/f_eval.htm "EVAL (MGL-PAX:CLHS FUNCTION)"
-  [12f5]: #x-28MGL-GPR-3ANAME-20-28MGL-PAX-3AREADER-20MGL-GPR-3AOPERATOR-29-29 "MGL-GPR:NAME (MGL-PAX:READER MGL-GPR:OPERATOR)"
-  [1602]: #x-28MGL-GPR-3APOPULATION-20-28MGL-PAX-3AACCESSOR-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29 "MGL-GPR:POPULATION (MGL-PAX:ACCESSOR MGL-GPR:EVOLUTIONARY-ALGORITHM)"
-  [1c33]: #x-28MGL-GPR-3ACREATE-INDIVIDUAL-FN-20-28MGL-PAX-3AREADER-20MGL-GPR-3ADIFFERENTIAL-EVOLUTION-29-29 "MGL-GPR:CREATE-INDIVIDUAL-FN (MGL-PAX:READER MGL-GPR:DIFFERENTIAL-EVOLUTION)"
-  [2e8a]: #x-28MGL-GPR-3A-40GPR-BACKGROUND-20MGL-PAX-3ASECTION-29 "Background"
-  [2fdd]: #x-28MGL-GPR-3AMUTATE-2FBEST-2F1-20FUNCTION-29 "MGL-GPR:MUTATE/BEST/1 FUNCTION"
-  [32b7]: #x-28MGL-GPR-3ALITERAL-20CLASS-29 "MGL-GPR:LITERAL CLASS"
-  [40a0]: #x-28MGL-GPR-3A-40GPR-DE-SANSDE-20MGL-PAX-3ASECTION-29 "SANSDE"
-  [4643]: #x-28MGL-GPR-3AGENETIC-PROGRAMMING-20CLASS-29 "MGL-GPR:GENETIC-PROGRAMMING CLASS"
-  [4a1e]: #x-28MGL-GPR-3AADD-INDIVIDUAL-20FUNCTION-29 "MGL-GPR:ADD-INDIVIDUAL FUNCTION"
-  [4e03]: #x-28MGL-GPR-3ARESULT-TYPE-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEXPRESSION-CLASS-29-29 "MGL-GPR:RESULT-TYPE (MGL-PAX:READER MGL-GPR:EXPRESSION-CLASS)"
-  [5460]: #x-28MGL-GPR-3ATOPLEVEL-TYPE-20-28MGL-PAX-3AREADER-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29 "MGL-GPR:TOPLEVEL-TYPE (MGL-PAX:READER MGL-GPR:GENETIC-PROGRAMMING)"
-  [5b15]: #x-28MGL-GPR-3AOPERATOR-20MGL-PAX-3AMACRO-29 "MGL-GPR:OPERATOR MGL-PAX:MACRO"
-  [5d57]: #x-28MGL-GPR-3A-40GPR-GP-REPRODUCTION-20MGL-PAX-3ASECTION-29 "Reproduction"
-  [612d]: #x-28MGL-GPR-3ARANDOMIZER-20-28MGL-PAX-3AREADER-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29 "MGL-GPR:RANDOMIZER (MGL-PAX:READER MGL-GPR:GENETIC-PROGRAMMING)"
-  [6e4d]: #x-28MGL-GPR-3A-40GPR-GP-LINKS-20MGL-PAX-3ASECTION-29 "Links"
-  [720f]: #x-28MGL-GPR-3AMUTATE-2FRAND-2F1-20FUNCTION-29 "MGL-GPR:MUTATE/RAND/1 FUNCTION"
-  [7ca1]: #x-28MGL-GPR-3AMAP-WEIGHTS-INTO-FN-20-28MGL-PAX-3AREADER-20MGL-GPR-3ADIFFERENTIAL-EVOLUTION-29-29 "MGL-GPR:MAP-WEIGHTS-INTO-FN (MGL-PAX:READER MGL-GPR:DIFFERENTIAL-EVOLUTION)"
-  [7df2]: #x-28MGL-GPR-3ARANDOM-EXPRESSION-20FUNCTION-29 "MGL-GPR:RANDOM-EXPRESSION FUNCTION"
-  [8a46]: #x-28MGL-GPR-3ALITERAL-20MGL-PAX-3AMACRO-29 "MGL-GPR:LITERAL MGL-PAX:MACRO"
-  [8ae0]: http://www.lispworks.com/documentation/HyperSpec/Body/f_identi.htm "IDENTITY (MGL-PAX:CLHS FUNCTION)"
-  [9085]: #x-28MGL-GPR-3A-40GPR-GP-SEARCH-SPACE-20MGL-PAX-3ASECTION-29 "Search Space"
-  [92ab]: http://www.lispworks.com/documentation/HyperSpec/Body/f_mk_ar.htm "MAKE-ARRAY (MGL-PAX:CLHS FUNCTION)"
-  [95f7]: #x-28MGL-GPR-3AEXPRESSION-CLASS-20CLASS-29 "MGL-GPR:EXPRESSION-CLASS CLASS"
-  [9631]: #x-28MGL-GPR-3AFITTEST-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29 "MGL-GPR:FITTEST (MGL-PAX:READER MGL-GPR:EVOLUTIONARY-ALGORITHM)"
-  [9a7e]: #x-28MGL-GPR-3AEVALUATOR-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29 "MGL-GPR:EVALUATOR (MGL-PAX:READER MGL-GPR:EVOLUTIONARY-ALGORITHM)"
-  [9cba]: #x-28MGL-GPR-3A-40GPR-EA-POPULATION-20MGL-PAX-3ASECTION-29 "Populations"
-  [a4e6]: #x-28MGL-GPR-3ADIFFERENTIAL-EVOLUTION-20CLASS-29 "MGL-GPR:DIFFERENTIAL-EVOLUTION CLASS"
-  [a78a]: http://www.lispworks.com/documentation/HyperSpec/Body/f_map_in.htm "MAP-INTO (MGL-PAX:CLHS FUNCTION)"
-  [a92c]: #x-28MGL-GPR-3AARGUMENT-TYPES-20-28MGL-PAX-3AREADER-20MGL-GPR-3AOPERATOR-29-29 "MGL-GPR:ARGUMENT-TYPES (MGL-PAX:READER MGL-GPR:OPERATOR)"
-  [b60a]: #x-28MGL-GPR-3A-40GPR-EA-EVALUATION-20MGL-PAX-3ASECTION-29 "Evaluation"
-  [b75b]: #x-28MGL-GPR-3AOPERATOR-20CLASS-29 "MGL-GPR:OPERATOR CLASS"
-  [bc41]: http://www.lispworks.com/documentation/HyperSpec/Body/f_cmp.htm "COMPILE (MGL-PAX:CLHS FUNCTION)"
-  [be13]: #x-28MGL-GPR-3AADVANCE-20GENERIC-FUNCTION-29 "MGL-GPR:ADVANCE GENERIC-FUNCTION"
-  [be2e]: #x-28MGL-GPR-3AWEIGHT-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEXPRESSION-CLASS-29-29 "MGL-GPR:WEIGHT (MGL-PAX:READER MGL-GPR:EXPRESSION-CLASS)"
-  [c392]: #x-28MGL-GPR-3A-40GPR-GP-BACKGROUND-20MGL-PAX-3ASECTION-29 "Background"
-  [c4ce]: http://www.lispworks.com/documentation/HyperSpec/Body/t_real.htm "REAL (MGL-PAX:CLHS CLASS)"
-  [ce25]: #x-28MGL-GPR-3APOPULATION-SIZE-20-28MGL-PAX-3AACCESSOR-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29 "MGL-GPR:POPULATION-SIZE (MGL-PAX:ACCESSOR MGL-GPR:EVOLUTIONARY-ALGORITHM)"
-  [d237]: #x-28MGL-GPR-3ACOUNT-NODES-20FUNCTION-29 "MGL-GPR:COUNT-NODES FUNCTION"
-  [d40e]: #x-28MGL-GPR-3AHOLD-TOURNAMENT-20FUNCTION-29 "MGL-GPR:HOLD-TOURNAMENT FUNCTION"
-  [db20]: #x-28MGL-GPR-3A-40GPR-DE-20MGL-PAX-3ASECTION-29 "Differential Evolution"
-  [e084]: #x-28MGL-GPR-3A-40GPR-GP-BASICS-20MGL-PAX-3ASECTION-29 "Basics"
-  [e67a]: #x-28MGL-GPR-3ACROSSOVER-2FBINARY-20FUNCTION-29 "MGL-GPR:CROSSOVER/BINARY FUNCTION"
-  [e87f]: #x-28MGL-GPR-3A-40GPR-EA-TRAINING-20MGL-PAX-3ASECTION-29 "Training"
-  [eee2]: http://www.lispworks.com/documentation/HyperSpec/Body/a_float.htm "FLOAT (MGL-PAX:CLHS NIL)"
-  [ef7a]: #x-28MGL-GPR-3AMASS-EVALUATOR-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29 "MGL-GPR:MASS-EVALUATOR (MGL-PAX:READER MGL-GPR:EVOLUTIONARY-ALGORITHM)"
-  [f19b]: #x-28MGL-GPR-3AMUTATE-2FCURRENT-TO-BEST-2F2-20FUNCTION-29 "MGL-GPR:MUTATE/CURRENT-TO-BEST/2 FUNCTION"
-  [f5ee]: #x-28MGL-GPR-3AEVOLUTIONARY-ALGORITHM-20CLASS-29 "MGL-GPR:EVOLUTIONARY-ALGORITHM CLASS"
-  [f9a4]: #x-28MGL-GPR-3A-40GPR-GP-EXPRESSIONS-20MGL-PAX-3ASECTION-29 "Expressions"
+[03c7]: http://www.lispworks.com/documentation/HyperSpec/Body/f_funcal.htm "FUNCALL (MGL-PAX:CLHS FUNCTION)"
+
+[049c]: #x-28MGL-GPR-3ASELECTOR-20-28MGL-PAX-3AREADER-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29 "MGL-GPR:SELECTOR (MGL-PAX:READER MGL-GPR:GENETIC-PROGRAMMING)"
+
+[057a]: #x-28MGL-GPR-3A-40GPR-EA-20MGL-PAX-3ASECTION-29 "Evolutionary Algorithms"
+
+[075b]: #x-28MGL-GPR-3A-40GPR-GP-TUTORIAL-20MGL-PAX-3ASECTION-29 "Tutorial"
+
+[084d]: #x-28MGL-GPR-3A-40GPR-GP-ENVIRONMENT-20MGL-PAX-3ASECTION-29 "Environment"
+
+[0cb2]: #x-28MGL-GPR-3ABUILDER-20-28MGL-PAX-3AREADER-20MGL-GPR-3ALITERAL-29-29 "MGL-GPR:BUILDER (MGL-PAX:READER MGL-GPR:LITERAL)"
+
+[0d2f]: #x-28MGL-GPR-3A-40GPR-GP-20MGL-PAX-3ASECTION-29 "Genetic Programming"
+
+[0d6e]: http://www.lispworks.com/documentation/HyperSpec/Body/f_eval.htm "EVAL (MGL-PAX:CLHS FUNCTION)"
+
+[12f5]: #x-28MGL-GPR-3ANAME-20-28MGL-PAX-3AREADER-20MGL-GPR-3AOPERATOR-29-29 "MGL-GPR:NAME (MGL-PAX:READER MGL-GPR:OPERATOR)"
+
+[1602]: #x-28MGL-GPR-3APOPULATION-20-28MGL-PAX-3AACCESSOR-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29 "MGL-GPR:POPULATION (MGL-PAX:ACCESSOR MGL-GPR:EVOLUTIONARY-ALGORITHM)"
+
+[1c33]: #x-28MGL-GPR-3ACREATE-INDIVIDUAL-FN-20-28MGL-PAX-3AREADER-20MGL-GPR-3ADIFFERENTIAL-EVOLUTION-29-29 "MGL-GPR:CREATE-INDIVIDUAL-FN (MGL-PAX:READER MGL-GPR:DIFFERENTIAL-EVOLUTION)"
+
+[2e8a]: #x-28MGL-GPR-3A-40GPR-BACKGROUND-20MGL-PAX-3ASECTION-29 "Background"
+
+[2fdd]: #x-28MGL-GPR-3AMUTATE-2FBEST-2F1-20FUNCTION-29 "MGL-GPR:MUTATE/BEST/1 FUNCTION"
+
+[32b7]: #x-28MGL-GPR-3ALITERAL-20CLASS-29 "MGL-GPR:LITERAL CLASS"
+
+[40a0]: #x-28MGL-GPR-3A-40GPR-DE-SANSDE-20MGL-PAX-3ASECTION-29 "SANSDE"
+
+[4643]: #x-28MGL-GPR-3AGENETIC-PROGRAMMING-20CLASS-29 "MGL-GPR:GENETIC-PROGRAMMING CLASS"
+
+[4a1e]: #x-28MGL-GPR-3AADD-INDIVIDUAL-20FUNCTION-29 "MGL-GPR:ADD-INDIVIDUAL FUNCTION"
+
+[4e03]: #x-28MGL-GPR-3ARESULT-TYPE-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEXPRESSION-CLASS-29-29 "MGL-GPR:RESULT-TYPE (MGL-PAX:READER MGL-GPR:EXPRESSION-CLASS)"
+
+[5460]: #x-28MGL-GPR-3ATOPLEVEL-TYPE-20-28MGL-PAX-3AREADER-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29 "MGL-GPR:TOPLEVEL-TYPE (MGL-PAX:READER MGL-GPR:GENETIC-PROGRAMMING)"
+
+[5b15]: #x-28MGL-GPR-3AOPERATOR-20MGL-PAX-3AMACRO-29 "MGL-GPR:OPERATOR MGL-PAX:MACRO"
+
+[5d57]: #x-28MGL-GPR-3A-40GPR-GP-REPRODUCTION-20MGL-PAX-3ASECTION-29 "Reproduction"
+
+[612d]: #x-28MGL-GPR-3ARANDOMIZER-20-28MGL-PAX-3AREADER-20MGL-GPR-3AGENETIC-PROGRAMMING-29-29 "MGL-GPR:RANDOMIZER (MGL-PAX:READER MGL-GPR:GENETIC-PROGRAMMING)"
+
+[6e4d]: #x-28MGL-GPR-3A-40GPR-GP-LINKS-20MGL-PAX-3ASECTION-29 "Links"
+
+[720f]: #x-28MGL-GPR-3AMUTATE-2FRAND-2F1-20FUNCTION-29 "MGL-GPR:MUTATE/RAND/1 FUNCTION"
+
+[7ca1]: #x-28MGL-GPR-3AMAP-WEIGHTS-INTO-FN-20-28MGL-PAX-3AREADER-20MGL-GPR-3ADIFFERENTIAL-EVOLUTION-29-29 "MGL-GPR:MAP-WEIGHTS-INTO-FN (MGL-PAX:READER MGL-GPR:DIFFERENTIAL-EVOLUTION)"
+
+[7df2]: #x-28MGL-GPR-3ARANDOM-EXPRESSION-20FUNCTION-29 "MGL-GPR:RANDOM-EXPRESSION FUNCTION"
+
+[8a46]: #x-28MGL-GPR-3ALITERAL-20MGL-PAX-3AMACRO-29 "MGL-GPR:LITERAL MGL-PAX:MACRO"
+
+[8ae0]: http://www.lispworks.com/documentation/HyperSpec/Body/f_identi.htm "IDENTITY (MGL-PAX:CLHS FUNCTION)"
+
+[9085]: #x-28MGL-GPR-3A-40GPR-GP-SEARCH-SPACE-20MGL-PAX-3ASECTION-29 "Search Space"
+
+[92ab]: http://www.lispworks.com/documentation/HyperSpec/Body/f_mk_ar.htm "MAKE-ARRAY (MGL-PAX:CLHS FUNCTION)"
+
+[95f7]: #x-28MGL-GPR-3AEXPRESSION-CLASS-20CLASS-29 "MGL-GPR:EXPRESSION-CLASS CLASS"
+
+[9631]: #x-28MGL-GPR-3AFITTEST-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29 "MGL-GPR:FITTEST (MGL-PAX:READER MGL-GPR:EVOLUTIONARY-ALGORITHM)"
+
+[9a7e]: #x-28MGL-GPR-3AEVALUATOR-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29 "MGL-GPR:EVALUATOR (MGL-PAX:READER MGL-GPR:EVOLUTIONARY-ALGORITHM)"
+
+[9cba]: #x-28MGL-GPR-3A-40GPR-EA-POPULATION-20MGL-PAX-3ASECTION-29 "Populations"
+
+[a4e6]: #x-28MGL-GPR-3ADIFFERENTIAL-EVOLUTION-20CLASS-29 "MGL-GPR:DIFFERENTIAL-EVOLUTION CLASS"
+
+[a78a]: http://www.lispworks.com/documentation/HyperSpec/Body/f_map_in.htm "MAP-INTO (MGL-PAX:CLHS FUNCTION)"
+
+[a92c]: #x-28MGL-GPR-3AARGUMENT-TYPES-20-28MGL-PAX-3AREADER-20MGL-GPR-3AOPERATOR-29-29 "MGL-GPR:ARGUMENT-TYPES (MGL-PAX:READER MGL-GPR:OPERATOR)"
+
+[b60a]: #x-28MGL-GPR-3A-40GPR-EA-EVALUATION-20MGL-PAX-3ASECTION-29 "Evaluation"
+
+[b75b]: #x-28MGL-GPR-3AOPERATOR-20CLASS-29 "MGL-GPR:OPERATOR CLASS"
+
+[bc41]: http://www.lispworks.com/documentation/HyperSpec/Body/f_cmp.htm "COMPILE (MGL-PAX:CLHS FUNCTION)"
+
+[be13]: #x-28MGL-GPR-3AADVANCE-20GENERIC-FUNCTION-29 "MGL-GPR:ADVANCE GENERIC-FUNCTION"
+
+[be2e]: #x-28MGL-GPR-3AWEIGHT-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEXPRESSION-CLASS-29-29 "MGL-GPR:WEIGHT (MGL-PAX:READER MGL-GPR:EXPRESSION-CLASS)"
+
+[c392]: #x-28MGL-GPR-3A-40GPR-GP-BACKGROUND-20MGL-PAX-3ASECTION-29 "Background"
+
+[c4ce]: http://www.lispworks.com/documentation/HyperSpec/Body/t_real.htm "REAL (MGL-PAX:CLHS CLASS)"
+
+[ce25]: #x-28MGL-GPR-3APOPULATION-SIZE-20-28MGL-PAX-3AACCESSOR-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29 "MGL-GPR:POPULATION-SIZE (MGL-PAX:ACCESSOR MGL-GPR:EVOLUTIONARY-ALGORITHM)"
+
+[d237]: #x-28MGL-GPR-3ACOUNT-NODES-20FUNCTION-29 "MGL-GPR:COUNT-NODES FUNCTION"
+
+[d40e]: #x-28MGL-GPR-3AHOLD-TOURNAMENT-20FUNCTION-29 "MGL-GPR:HOLD-TOURNAMENT FUNCTION"
+
+[db20]: #x-28MGL-GPR-3A-40GPR-DE-20MGL-PAX-3ASECTION-29 "Differential Evolution"
+
+[e084]: #x-28MGL-GPR-3A-40GPR-GP-BASICS-20MGL-PAX-3ASECTION-29 "Basics"
+
+[e67a]: #x-28MGL-GPR-3ACROSSOVER-2FBINARY-20FUNCTION-29 "MGL-GPR:CROSSOVER/BINARY FUNCTION"
+
+[e87f]: #x-28MGL-GPR-3A-40GPR-EA-TRAINING-20MGL-PAX-3ASECTION-29 "Training"
+
+[eee2]: http://www.lispworks.com/documentation/HyperSpec/Body/a_float.htm "FLOAT (MGL-PAX:CLHS NIL)"
+
+[ef7a]: #x-28MGL-GPR-3AMASS-EVALUATOR-20-28MGL-PAX-3AREADER-20MGL-GPR-3AEVOLUTIONARY-ALGORITHM-29-29 "MGL-GPR:MASS-EVALUATOR (MGL-PAX:READER MGL-GPR:EVOLUTIONARY-ALGORITHM)"
+
+[f19b]: #x-28MGL-GPR-3AMUTATE-2FCURRENT-TO-BEST-2F2-20FUNCTION-29 "MGL-GPR:MUTATE/CURRENT-TO-BEST/2 FUNCTION"
+
+[f5ee]: #x-28MGL-GPR-3AEVOLUTIONARY-ALGORITHM-20CLASS-29 "MGL-GPR:EVOLUTIONARY-ALGORITHM CLASS"
+
+[f9a4]: #x-28MGL-GPR-3A-40GPR-GP-EXPRESSIONS-20MGL-PAX-3ASECTION-29 "Expressions"
 
 * * *
 ###### \[generated by [MGL-PAX](https://github.com/melisgl/mgl-pax)\]
