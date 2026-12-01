@@ -1,25 +1,34 @@
 # GPR Manual
 
-###### \[in package MGL-GPR\]
-## MGL-GPR ASDF System
+###### [in package MGL-GPR]
 
-- Version: 0.0.1
-- Description: MGL-GPR is a library of evolutionary algorithms such
-  as Genetic Programming (evolving typed expressions from a set of
-  operators and constants) and Differential Evolution.
-- Licence: MIT, see COPYING.
-- Author: Gábor Melis <mega@retes.hu>
-- Mailto: [mega@retes.hu](mailto:mega@retes.hu)
-- Homepage: [http://melisgl.github.io/mgl-gpr](http://melisgl.github.io/mgl-gpr)
-- Bug tracker: [https://github.com/melisgl/mgl-gpr/issues](https://github.com/melisgl/mgl-gpr/issues)
-- Source control: [GIT](https://github.com/melisgl/mgl-gpr.git)
+- [system] "mgl-gpr"
+
+    - Version: 0.0.1
+
+    - Description: MGL-GPR is a library of evolutionary algorithms such
+    as Genetic Programming (evolving typed expressions from a set of
+    operators and constants) and Differential Evolution.
+
+    - Licence: MIT, see COPYING.
+
+    - Author: Gábor Melis <mega@retes.hu>
+
+    - Mailto: [mega@retes.hu](mailto:mega@retes.hu)
+
+    - Homepage: <http://melisgl.github.io/mgl-gpr>
+
+    - Bug tracker: <https://github.com/melisgl/mgl-gpr/issues>
+
+    - Source control: [GIT](https://github.com/melisgl/mgl-gpr.git)
+
+    - Depends on: alexandria, mgl-pax
 
 ## Links
 
-Here is the [official
-repository](https://github.com/melisgl/mgl-gpr) and the [HTML
-documentation](http://melisgl.github.io/mgl-gpr/gpr-manual.html)
-for the latest version.
+The official repository is <https://github.com/melisgl/mgl-gpr>, and
+this document is available in various formats on
+<https://fixnum.com> for the latest version.
 
 ## Background
 
@@ -49,7 +58,7 @@ Enjoy.
 
 Evolutionary algorithm is an umbrella term. In this section we
 first discuss the concepts common to conrete evolutionary algorithms
-@GPR-GP and @GPR-DE.
+Genetic Programming and Differential Evolution.
 
 - [class] EVOLUTIONARY-ALGORITHM
 
@@ -93,14 +102,14 @@ individuals.
 
     A function of two arguments: the
     EVOLUTIONARY-ALGORITHM object and an individual. It must return
-    the fitness of the individual. For @GPR-GP, the evaluator often
+    the fitness of the individual. For Genetic Programming, the evaluator often
     simply calls EVAL, or COMPILE + FUNCALL, and compares the result
     to some gold standard. It is also typical to slightly penalize
     solutions with too many nodes to control complexity and evaluation
-    cost (see COUNT-NODES). For @GPR-DE, individuals are
+    cost (see COUNT-NODES). For Differential Evolution, individuals are
     conceptually (and often implemented as) vectors of numbers so the
     fitness function may include an L1 or L2 penalty term.
-    
+
     Alternatively, one can specify MASS-EVALUATOR instead.
 
 - [reader] MASS-EVALUATOR EVOLUTIONARY-ALGORITHM (:MASS-EVALUATOR = NIL)
@@ -155,16 +164,16 @@ generations or until the FITTEST individual is good enough.
 
 What is Genetic Programming? This is what Wikipedia has to say:
 
-    In artificial intelligence, genetic programming (GP) is an
-    evolutionary algorithm-based methodology inspired by biological
-    evolution to find computer programs that perform a user-defined
-    task. Essentially GP is a set of instructions and a fitness
-    function to measure how well a computer has performed a task. It
-    is a specialization of genetic algorithms (GA) where each
-    individual is a computer program. It is a machine learning
-    technique used to optimize a population of computer programs
-    according to a fitness landscape determined by a program's ability
-    to perform a given computational task.
+> In artificial intelligence, genetic programming (GP) is an
+> evolutionary algorithm-based methodology inspired by biological
+> evolution to find computer programs that perform a user-defined
+> task. Essentially GP is a set of instructions and a fitness
+> function to measure how well a computer has performed a task. It
+> is a specialization of genetic algorithms (GA) where each
+> individual is a computer program. It is a machine learning
+> technique used to optimize a population of computer programs
+> according to a fitness landscape determined by a program's ability
+> to perform a given computational task.
 
 Lisp has a long history of Genetic Programming because GP involves
 manipulation of expressions which is of course particularly easy
@@ -185,16 +194,16 @@ real:
 One cannot build an expression out of these operators because they
 all have at least one argument. Let's define some literal classes
 too. The first is produces random numbers, the second always returns
-the symbol `*X*`:
+the symbol *X*:
 
     (defparameter *literals* (list (literal (real)
                                      (- (random 32.0) 16.0))
                                    (literal (real)
                                      '*x*)))
 
-Armed with `*OPERATORS*` and `*LITERALS*`, one can already build
+Armed with *OPERATORS* and *LITERALS*, one can already build
 random expressions with RANDOM-EXPRESSION, but we also need to
-define how good a certain expression is which is called *fitness*.
+define how good a certain expression is which is called fitness.
 
 In this example, we are going to perform symbolic regression, that
 is, try to find an expression that approximates some target
@@ -202,15 +211,15 @@ expression well:
 
     (defparameter *target-expr* '(+ 7 (sin (expt (* *x* 2 pi) 2))))
 
-Think of `*TARGET-EXPR*` as a function of `*X*`. The evaluator
-function will bind the special `*X*` to the input and simply EVAL
+Think of *TARGET-EXPR* as a function of *X*. The evaluator
+function will bind the special *X* to the input and simply EVAL
 the expression to be evaluated.
 
     (defvar *x*)
 
 The evaluator function calculates the average difference between
-`EXPR` and `TARGET-EXPR`, penalizes large expressions and returns
-the fitness of `EXPR`. Expressions with higher fitness have higher
+EXPR and TARGET-EXPR, penalizes large expressions and returns
+the fitness of EXPR. Expressions with higher fitness have higher
 chance to produce offsprings.
 
     (defun evaluate (gp expr target-expr)
@@ -232,7 +241,7 @@ chance to produce offsprings.
 
 When an expression is to undergo mutation, a randomizer function is
 called. Here we change literal numbers slightly, or produce an
-entirely new random expression that will be substituted for `EXPR`:
+entirely new random expression that will be substituted for EXPR:
 
     (defun randomize (gp type expr)
       (if (and (numberp expr)
@@ -310,16 +319,16 @@ literal lists.
 
     Defines how the symbol NAME in the function
     position of a list can be combined arguments: how many and of what
-    types. The following defines `+` as an operator that
-    adds two `FLOAT`s:
-    
+    types. The following defines + as an operator that
+    adds two FLOATs:
+
         (make-instance 'operator 
                        :name '+
                        :result-type float
                        :argument-types '(float float))
-    
-    See the macro [OPERATOR][macro] for a shorthand for the above.
-    
+
+    See the macro OPERATOR for a shorthand for the above.
+
     Currently no lambda list keywords are supported and there is no way
     to define how an expression with a particular operator is to be
     built. See RANDOM-EXPRESSION.
@@ -336,11 +345,11 @@ literal lists.
 - [macro] OPERATOR (NAME &REST ARG-TYPES) RESULT-TYPE &KEY (WEIGHT 1)
 
     Syntactic sugar for instantiating operators. The example given for
-    [OPERATOR][class] could be written as:
-    
+    OPERATOR could be written as
+
         (operator (+ float float) float)
-    
-    See [WEIGHT][(reader expression-class)] for what WEIGHT means.
+
+    See WEIGHT for what WEIGHT means.
 
 - [class] LITERAL EXPRESSION-CLASS
 
@@ -348,11 +357,11 @@ literal lists.
     the LITERAL class is not a literal itself, it's a factory for
     literals via its BUILDER function. For example, the following
     literal builds bytes:
-    
+
         (make-instance 'literal
                        :result-type '(unsigned-byte 8)
                        :builder (lambda () (random 256)))
-    
+
     In practice, one rarely writes it out like that, because the LITERAL
     macro provides a more convenient shorthand.
 
@@ -364,12 +373,12 @@ literal lists.
 - [macro] LITERAL (RESULT-TYPE &KEY (WEIGHT 1)) &BODY BODY
 
     Syntactic sugar for defining literal classes. The example given for
-    [LITERAL][class] could be written as:
-    
+    LITERAL could be written as
+
         (literal ((unsigned-byte 8))
           (random 256))
-    
-    See [WEIGHT][(reader expression-class)] for what WEIGHT means.
+
+    See WEIGHT for what WEIGHT means.
 
 - [function] RANDOM-EXPRESSION OPERATORS LITERALS TYPE TERMINATE-FN
 
@@ -377,9 +386,9 @@ literal lists.
     evaluates to values of TYPE. TERMINATE-FN is a function of one
     argument: the level of the root of the subexpression to be generated
     in the context of the entire expression. If it returns T then a
-    [LITERAL][class] will be inserted (by calling its BUILDER function),
-    else an [OPERATOR][class] with all its necessary arguments.
-    
+    LITERAL will be inserted (by calling its BUILDER function),
+    else an OPERATOR with all its necessary arguments.
+
     The algorithm recursively generates the expression starting from
     level 0 where only operators and literals with a RESULT-TYPE that's
     a subtype of TYPE are considered and one is selected with the
@@ -387,7 +396,7 @@ literal lists.
     ARGUMENT-TYPES specification of operators is similarly satisfied and
     the resulting expression should evaluate without without a type
     error.
-    
+
     The building of expressions cannot backtrack. If it finds itself in
     a situation where no literals or operators of the right type are
     available then it will fail with an error.
@@ -412,7 +421,7 @@ next generation.
     convenience function calls RANDOM-EXPRESSION to create a random
     individual that produces GP's TOPLEVEL-TYPE. By passing in another
     TYPE one can create expressions that fit somewhere else in a larger
-    expression which is useful in a RANDOMIZER function.
+    expression, which is useful in a RANDOMIZER function.
 
 ### Search Space
 
@@ -422,13 +431,13 @@ function acts as the guiding light.
 
 - [reader] OPERATORS GENETIC-PROGRAMMING (:OPERATORS)
 
-    The set of [OPERATOR][class]s from which (together
-    with [LITERAL][class]s) individuals are built.
+    The set of OPERATORs from which (together
+    with LITERALs) individuals are built.
 
 - [reader] LITERALS GENETIC-PROGRAMMING (:LITERALS)
 
-    The set of [LITERAL][class]s from which (together
-    with [OPERATOR][class]s) individuals are built.
+    The set of LITERALs from which (together
+    with OPERATORs) individuals are built.
 
 - [reader] TOPLEVEL-TYPE GENETIC-PROGRAMMING (:TOPLEVEL-TYPE = T)
 
@@ -505,11 +514,10 @@ take place.
 
 ## Differential Evolution
 
-The concepts in this section are covered by [Differential
-Evolution: A Survey of the State-of-the-Art][1].
+The concepts in this section are covered by Differential
+Evolution: A Survey of the State-of-the-Art.
 
-[1]: http://107.167.189.191/~piak/teaching/ec/ec2012/das-de-sota-2011.pdf 
-
+[1]: http://107.167.189.191/~piak/teaching/ec/ec2012/das-de-sota-2011.pdf
 
 - [class] DIFFERENTIAL-EVOLUTION EVOLUTIONARY-ALGORITHM
 
@@ -561,6 +569,11 @@ Evolution: A Survey of the State-of-the-Art][1].
 - [function] SELECT-DISTINCT-RANDOM-NUMBERS TABOOS N LIMIT
 
 ### SANSDE
+
+See the paper Self-adaptive Differential Evolution with
+Neighborhood Search.
+
+[1]: http://staff.ustc.edu.cn/~ketang/papers/YangTangYao_CEC08a.pdf
 
 - [class] SANSDE DIFFERENTIAL-EVOLUTION
 

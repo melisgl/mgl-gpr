@@ -14,6 +14,7 @@
 
 #+nil
 (progn
-  (update-asdf-system-readmes @gpr-manual :mgl-gpr)
+  (update-asdf-system-readmes @gpr-manual :mgl-gpr
+                              :formats '(:plain :markdown))
   (update-asdf-system-html-docs @gpr-manual :mgl-gpr
                                 :pages (pax-pages)))

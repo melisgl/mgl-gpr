@@ -208,7 +208,7 @@
 
 (defmacro operator ((name &rest arg-types) result-type &key (weight 1))
   "Syntactic sugar for instantiating operators. The example given for
-  [OPERATOR][class] could be written as:
+  [OPERATOR][class] could be written as
 
       (operator (+ float float) float)
 
@@ -241,7 +241,7 @@
 
 (defmacro literal ((result-type &key (weight 1)) &body body)
   "Syntactic sugar for defining literal classes. The example given for
-  [LITERAL][class] could be written as:
+  [LITERAL][class] could be written as
 
       (literal ((unsigned-byte 8))
         (random 256))
